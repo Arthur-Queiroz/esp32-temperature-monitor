@@ -1,0 +1,770 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #F7F7F5;
+  color: #1A1A1A;
+  overflow: hidden;
+}
+
+/* ── Tokens ─────────────────────────────────────────── */
+:root {
+  --red:          #D12B1E;
+  --red-light:    #FDE8E6;
+  --red-mid:      rgba(209, 43, 30, .12);
+
+  --green:        #16A34A;
+  --green-light:  #DCFCE7;
+  --amber:        #D97706;
+  --amber-light:  #FEF3C7;
+
+  --sidebar-bg:   #1A1A1A;
+  --sidebar-sep:  rgba(255,255,255,.08);
+  --sidebar-txt:  rgba(255,255,255,.6);
+  --sidebar-mute: rgba(255,255,255,.28);
+
+  --main-bg:      #F7F7F5;
+  --card-bg:      #FFFFFF;
+  --border:       #E5E5E3;
+  --border-inner: #EEEEEC;
+
+  --text-1:  #1A1A1A;
+  --text-2:  #6B6B6B;
+  --text-3:  #A0A0A0;
+
+  --radius:    10px;
+  --radius-sm: 7px;
+}
+
+/* ── App shell ──────────────────────────────────────── */
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ── Sidebar ────────────────────────────────────────── */
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.375rem 1.25rem 1.25rem;
+  border-bottom: 1px solid var(--sidebar-sep);
+  margin-bottom: 0.5rem;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  background: var(--red);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.sidebar-brand-text h1 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.sidebar-brand-text p {
+  font-size: 0.6875rem;
+  color: var(--sidebar-mute);
+  margin-top: 0.1rem;
+  letter-spacing: 0.01em;
+}
+
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.0625rem;
+  padding: 0 0.625rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.575rem 0.875rem;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--sidebar-txt);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  border: none;
+  border-left: 2.5px solid transparent;
+  transition: background 0.12s, color 0.12s;
+  position: relative;
+}
+
+.nav-item:hover:not(:disabled) {
+  background: rgba(255,255,255,.055);
+  color: rgba(255,255,255,.9);
+}
+
+.nav-item.active {
+  background: rgba(209, 43, 30, .12);
+  color: #fff;
+  font-weight: 600;
+  border-left-color: var(--red);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.nav-item:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.nav-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.conn-badge {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.conn-badge--disconnected { background: rgba(255,255,255,.25); }
+.conn-badge--connecting   { background: var(--amber); }
+.conn-badge--connected    { background: var(--green); box-shadow: 0 0 5px rgba(22,163,74,.7); }
+.conn-badge--error        { background: var(--red); }
+
+.sidebar-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--sidebar-sep);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--sidebar-mute);
+}
+
+.sidebar-footer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Main content ───────────────────────────────────── */
+.main-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--main-bg);
+}
+
+/* ── Page header (top bar) ──────────────────────────── */
+.page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--main-bg);
+}
+
+.page-topbar-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.01em;
+}
+
+/* ── Status badge (topbar) ───────────────────────────── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.status-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Connect view ───────────────────────────────────── */
+.connect-view {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 2rem 2.5rem;
+  gap: 1.75rem;
+}
+
+.connect-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.connect-hero-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--red-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--red);
+  margin-bottom: 0.25rem;
+}
+
+.connect-hero h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+}
+
+.connect-hero p {
+  font-size: 0.875rem;
+  color: var(--text-2);
+  max-width: 340px;
+  line-height: 1.55;
+}
+
+/* ── Connection form card ───────────────────────────── */
+.connection-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+}
+
+.field-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 0.5rem;
+}
+
+.connect-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.connect-form input {
+  flex: 1;
+  padding: 0.55rem 0.875rem;
+  background: var(--main-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-1);
+  font-size: 0.875rem;
+  font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.connect-form input::placeholder { color: var(--text-3); }
+
+.connect-form input:focus   { border-color: var(--red); }
+.connect-form input.valid   { border-color: var(--green); }
+.connect-form input.invalid { border-color: var(--red); }
+
+.connect-form input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.connect-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-3);
+  line-height: 1.5;
+  padding: 0.625rem 0.75rem;
+  background: var(--main-bg);
+  border-radius: var(--radius-sm);
+}
+
+.connect-tip-icon {
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+  opacity: 0.6;
+}
+
+.input-error {
+  font-size: 0.75rem;
+  color: var(--red);
+  margin-top: -0.375rem;
+}
+
+/* ── Feature footer badges ──────────────────────────── */
+.connect-features {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.feature-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.feature-badge svg {
+  opacity: 0.5;
+}
+
+/* ── Connected state (in connect view) ──────────────── */
+.connected-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+
+.connected-ip-pill {
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-size: 0.875rem;
+  color: var(--text-1);
+  background: var(--main-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.connected-hint {
+  font-size: 0.8125rem;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+/* ── Buttons ─────────────────────────────────────────── */
+button {
+  padding: 0.55rem 1.125rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: opacity 0.15s, background 0.15s;
+  background: var(--red);
+  color: #fff;
+  white-space: nowrap;
+}
+
+button:disabled { opacity: 0.38; cursor: not-allowed; }
+button:not(:disabled):hover { opacity: 0.88; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--red);
+  border: 1.5px solid var(--red);
+  width: 100%;
+}
+
+.btn-outline:not(:disabled):hover {
+  background: var(--red-light);
+  opacity: 1;
+}
+
+/* ── Realtime view ──────────────────────────────────── */
+.realtime-view-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.realtime-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.75rem 2rem 2rem;
+  width: 100%;
+  max-width: 560px;
+}
+
+/* ── Sensor toggle ──────────────────────────────────── */
+.sensor-toggle {
+  display: flex;
+  gap: 0.375rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.25rem;
+}
+
+.sensor-toggle button {
+  flex: 1;
+  padding: 0.5rem;
+  background: transparent;
+  color: var(--text-2);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+}
+
+.sensor-toggle button.active {
+  background: var(--red);
+  color: #fff;
+}
+
+.sensor-toggle button:not(:disabled):hover:not(.active) {
+  background: var(--border-inner);
+  color: var(--text-1);
+  opacity: 1;
+}
+
+/* ── Sensor display ─────────────────────────────────── */
+.sensor-display {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+
+.sensor-label {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.sensor-value {
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1;
+  font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+  letter-spacing: -0.02em;
+}
+
+.sensor-unit {
+  font-size: 1.75rem;
+  color: var(--red);
+  font-weight: 400;
+  font-family: system-ui, sans-serif;
+}
+
+.sensor-value-dash { color: var(--text-3); }
+
+/* ── History view ───────────────────────────────────── */
+.history-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 2rem 2rem;
+  gap: 1rem;
+}
+
+.history-view .history-panel {
+  flex: 1;
+  min-height: 0;
+}
+
+.history-view .history-table-wrap {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+/* ── History panel ──────────────────────────────────── */
+.history-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.history-error {
+  font-size: 0.8125rem;
+  color: var(--red);
+}
+
+.history-empty {
+  font-size: 0.8125rem;
+  color: var(--text-3);
+  text-align: center;
+  padding: 0.75rem 0;
+}
+
+.history-table-wrap {
+  overflow-x: auto;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.history-table th {
+  text-align: left;
+  color: var(--text-3);
+  font-weight: 700;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--card-bg);
+}
+
+.history-table td {
+  padding: 0.5rem 0.75rem;
+  color: var(--text-1);
+  border-bottom: 1px solid var(--border-inner);
+}
+
+.history-table tbody tr:hover td {
+  background: var(--main-bg);
+}
+
+.temp-cell {
+  color: var(--red);
+  font-weight: 600;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+}
+
+/* ── Spinner ─────────────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border);
+  border-top-color: var(--amber);
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* ── Nav separator ──────────────────────────────────── */
+.nav-separator {
+  height: 1px;
+  background: var(--sidebar-sep);
+  margin: 0.375rem 0.875rem;
+}
+
+/* ── Provisioning stepper ───────────────────────────── */
+.prov-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: 420px;
+}
+
+.prov-stepper-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.prov-stepper-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s;
+}
+
+.prov-stepper-dot.pending {
+  background: var(--border);
+  color: var(--text-3);
+}
+
+.prov-stepper-dot.active {
+  background: var(--red);
+  color: #fff;
+}
+
+.prov-stepper-dot.done {
+  background: var(--green);
+  color: #fff;
+}
+
+.prov-stepper-label {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.prov-stepper-label.active {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.prov-stepper-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  margin: 0 0.5rem;
+  min-width: 24px;
+  transition: background 0.2s;
+}
+
+.prov-stepper-line.done {
+  background: var(--green);
+}
+
+/* ── Provisioning instructions list ─────────────────── */
+.prov-instructions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--text-2);
+  line-height: 1.5;
+  padding-left: 1.25rem;
+  list-style: decimal;
+}
+
+.prov-instructions li::marker {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* ── Provisioning inputs ─────────────────────────────── */
+.prov-input {
+  width: 100%;
+  padding: 0.55rem 0.875rem;
+  background: var(--main-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-1);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.prov-input::placeholder { color: var(--text-3); }
+.prov-input:focus { border-color: var(--red); }
+.prov-input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.prov-password-wrap {
+  position: relative;
+}
+
+.prov-password-wrap .prov-input {
+  padding-right: 2.5rem;
+}
+
+.prov-eye-btn {
+  position: absolute;
+  right: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: var(--text-3);
+  padding: 0.25rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.prov-eye-btn:hover { background: transparent; opacity: 0.7; }
+
+/* ── Provisioning error box ──────────────────────────── */
+.prov-error-box {
+  font-size: 0.8rem;
+  color: var(--red);
+  background: var(--red-light);
+  border: 1px solid rgba(209, 43, 30, .2);
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 0.75rem;
+  line-height: 1.5;
+}
+
+/* ── IP display (success step) ───────────────────────── */
+.prov-ip-display {
+  display: inline-block;
+  font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: 0.02em;
+  background: var(--main-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 1.25rem;
+}
